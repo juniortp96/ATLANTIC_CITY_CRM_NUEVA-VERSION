@@ -1,0 +1,155 @@
+/* Variables de color */
+:root {
+    --main-bg: #1e1e3f; /* Fondo oscuro principal */
+    --card-bg: #32325c; /* Fondo de las tarjetas/paneles */
+    --primary-color: hsl(268, 69%, 90%); /* Morado primario */
+    --secondary-color: #6944a3; /* Morado más oscuro */
+    --text-color: #ffffff; /* Texto blanco */
+    --border-color: #4b4b73;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--main-bg);
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--border-color);
+    margin-bottom: 20px;
+}
+
+header h1 {
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+/* Pestañas de Navegación */
+.tabs {
+    display: flex;
+    justify-content: flex-start;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 20px;
+}
+
+.tab-button {
+    background-color: transparent;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 10px 20px;
+    color: var(--text-color);
+    font-size: 16px;
+    transition: background-color 0.3s, color 0.3s, border-bottom 0.3s;
+    border-bottom: 3px solid transparent;
+}
+
+.tab-button:hover {
+    background-color: var(--secondary-color);
+}
+
+.tab-button.active {
+    border-bottom: 3px solid var(--primary-color);
+    font-weight: bold;
+}
+
+.tab-content {
+    display: none; /* Oculto por defecto */
+    padding: 20px 0;
+}
+
+/* Diseño de Tarjetas y Cuadrícula */
+.card {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    height: 100%;
+}
+
+.tab-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr; /* Columna de registro más estrecha */
+    gap: 20px;
+}
+
+/* Formularios */
+.registration-form label {
+    display: block;
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
+.registration-form input,
+.interaction-consulta select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background-color: #2a2a4d; /* Fondo de inputs */
+    color: var(--text-color);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+    width: 100%;
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary-color);
+}
+
+/* Tablas de Jugadores */
+.registered-players table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.registered-players th,
+.registered-players td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.registered-players th {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+/* Interacciones Específicas */
+.form-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+.form-row label, .form-row select {
+    flex-grow: 1;
+}
+
+.results-section {
+    border-top: 1px solid var(--border-color);
+    padding-top: 15px;
+}
+
+.results-section h4 {
+    color: var(--primary-color);
+}

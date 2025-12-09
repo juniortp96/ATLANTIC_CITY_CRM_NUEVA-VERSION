@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casino Virtual - Sistema de Gestión de Clientes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Casino Virtual - Sistema de Gestión de Clientes</h1>
+            <p>Analiza el comportamiento de los jugadores y envía promociones personalizadas</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="openTab(event, 'GestionJugadores')">Gestión de Jugadores</button>
+            <button class="tab-button" onclick="openTab(event, 'VerInteracciones')">Ver Interacciones</button>
+            <button class="tab-button" onclick="openTab(event, 'Promociones')">Promociones</button>
+            <button class="tab-button" onclick="openTab(event, 'QuejasReclamos')">Quejas y Reclamos</button>
+        </div>
+
+        <div id="GestionJugadores" class="tab-content active">
+            <div class="tab-grid">
+                <div class="card registration-form">
+                    <h3>Registrar Jugador</h3>
+                    <form id="registro-jugador" method="POST" action="/">
+                        <label for="nombre">Nombre</label><input type="text" id="nombre" name="nombre" required>
+                        <label for="apellido">Apellido</label><input type="text" id="apellido" name="apellido" required>
+                        <label for="email">Email</label><input type="email" id="email" name="email" required>
+                        <label for="telefono">Teléfono</label><input type="tel" id="telefono" name="telefono">
+                        <label for="edad">Edad</label><input type="number" id="edad" name="edad">
+                        <button type="submit" class="btn-primary">Registrar</button>
+                    </form>
+                </div>
+
+                <div class="card registered-players">
+                    <h3>Jugadores Registrados</h3>
+                    <table id="jugadores-registrados-tabla">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th><th>Apellido</th><th>Email</th><th>Edad</th><th>Partidas</th><th>Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for jugador in jugadores %}
+                            <tr>
+                                <td>{{ jugador.nombre }}</td>
+                                <td>{{ jugador.apellido }}</td>
+                                <td>{{ jugador.email }}</td>
+                                <td>{{ jugador.edad }}</td>
+                                <td>{{ jugador.partidas }}</td>
+                                <td>{{ jugador.balance }}</td>
+                            </tr>
+                             {% endfor %}
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="VerInteracciones" class="tab-content">
+            <div class="card interaction-consulta">
+                <h3>Consultar Interacciones</h3>
+                <div class="form-row">
+                    <label for="select-jugador">Seleccionar Jugador</label>
+                    <select id="select-jugador" name="jugador">
+                        <option value="">-- Seleccione un jugador --</option>
+                        </select>
+
+                    <label for="select-juego">Seleccionar Juego</label>
+                    <select id="select-juego" name="juego">
+                        <option value="Todos">-- Todos los Juegos --</option>
+                        <option value="Poker">Poker</option>
+                        <option value="Blackjack">Blackjack</option>
+                        <option value="Baccarat">Baccarat</option>
+                        <option value="Slots">Slots</option>
+                        <option value="Ruleta">Ruleta</option>
+                    </select>
+                </div>
+                <div class="results-section">
+                    <h4>Resultados</h4>
+                    <p>Jugador: <span id="resultado-jugador"></span></p>
+                    <p>Juego: <span id="resultado-juego"></span></p>
+                    </div>
+            </div>
+        </div>
+        
+        <div id="Promociones" class="tab-content"><h2>Promociones Personalizadas</h2></div>
+        <div id="QuejasReclamos" class="tab-content"><h2>Gestión de Quejas y Reclamos</h2></div>
+
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+            tablinks = document.getElementsByClassName("tab-button");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+            document.getElementById(tabName).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+        // Abrir la primera pestaña por defecto al cargar
+        document.addEventListener("DOMContentLoaded", function() {
+            document.querySelector(".tab-button").click();
+        });
+    </script>
+</body>
+</html>
